@@ -1,0 +1,8 @@
+{
+  "scope": "Redis Sentinel 主节点故障切换发现器，按最高有效纪元(epoch)与法定人数(quorum)裁决主节点，拒绝裂脑或不足法定人数结果。",
+  "domain": "法定人数 1..3 与 3 哨兵投票组合共 54 组主节点发现场景。",
+  "mutant": [
+    "    if best_votes >= quorum {",
+    "    if best_votes > quorum {"
+  ]
+}
