@@ -1,6 +1,6 @@
 # k-kv-sentinel
 
-K0633 · 故障切换发现 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0633 · 故障切换发现 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Redis Sentinel 主节点故障切换发现器，按最高有效纪元(epoch)与法定人数(quorum)裁决主节点，拒绝裂脑或不足法定人数结果。
 
@@ -11,7 +11,7 @@ Redis Sentinel 主节点故障切换发现器，按最高有效纪元(epoch)与�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import kv_sentinel;`：
 
 ```sh
-k add kense-labs/k-kv-sentinel --version "^0.1.0"
+k add kense-labs/k-kv-sentinel --version "^0.1.1"
 k lock
 k audit
 ```
