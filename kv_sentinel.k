@@ -1,7 +1,7 @@
 namespace kv_sentinel;
 
 import std;
-import .internal.core;
+import .internal.kv_sentinel_core;
 
 struct DiscoveryResult {
     ok:         bool = false,
@@ -21,7 +21,7 @@ fn discover_primary(reported_ids: const i64[:], epochs: const i64[:], count: i64
     if count <= 0 || quorum <= 0 || quorum > count || count > reported_ids.len || count > epochs.len {
         return DiscoveryResult { ok: false, rc: 1, primary_id: -1, epoch: 0, votes: 0 };
     }
-    let top_epoch = core::max_epoch(epochs, count);
+    let top_epoch = kv_sentinel_core::max_epoch(epochs, count);
     if top_epoch <= 0 {
         return DiscoveryResult { ok: false, rc: 2, primary_id: -1, epoch: 0, votes: 0 };
     }

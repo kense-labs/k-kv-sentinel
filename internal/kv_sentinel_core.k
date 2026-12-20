@@ -1,4 +1,4 @@
-namespace core;
+namespace kv_sentinel_core;
 
 import std;
 
