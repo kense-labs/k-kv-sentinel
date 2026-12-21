@@ -11,13 +11,13 @@ struct DiscoveryResult {
     votes:      i64  = 0,
 }
 
-fn sentinel_diagnostic(rc: i64) -> const u8[:] {
+inline fn sentinel_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid quorum or sentinel count"; }
     return "no primary reached sentinel quorum";
 }
 
-fn discover_primary(reported_ids: const i64[:], epochs: const i64[:], count: i64, quorum: i64) -> DiscoveryResult {
+inline fn discover_primary(reported_ids: const i64[:], epochs: const i64[:], count: i64, quorum: i64) -> DiscoveryResult {
     if count <= 0 || quorum <= 0 || quorum > count || count > reported_ids.len || count > epochs.len {
         return DiscoveryResult { ok: false, rc: 1, primary_id: -1, epoch: 0, votes: 0 };
     }
